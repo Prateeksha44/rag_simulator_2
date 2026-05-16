@@ -1,0 +1,772 @@
+# Futuristic Resume — Single File HTML/CSS/JS
+
+Save this as `index.html` and open it in any browser.
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your Name | Futuristic Resume</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #050816;
+      --panel: rgba(17, 25, 40, 0.72);
+      --panel-border: rgba(255,255,255,0.08);
+      --primary: #7c5cff;
+      --secondary: #00d4ff;
+      --text: #e5ecff;
+      --muted: #8ea0d1;
+      --success: #59ffa1;
+      --shadow: 0 20px 60px rgba(0,0,0,0.45);
+      --radius: 26px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at top left, rgba(124,92,255,0.25), transparent 30%),
+        radial-gradient(circle at bottom right, rgba(0,212,255,0.18), transparent 25%),
+        var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+      padding: 40px;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .resume-shell {
+      position: relative;
+      z-index: 1;
+      max-width: 1300px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 24px;
+    }
+
+    .glass {
+      background: var(--panel);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--panel-border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .sidebar {
+      padding: 32px;
+      position: sticky;
+      top: 24px;
+      height: fit-content;
+    }
+
+    .profile-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .avatar {
+      width: 130px;
+      height: 130px;
+      border-radius: 28px;
+      background:
+        linear-gradient(135deg, rgba(124,92,255,0.95), rgba(0,212,255,0.9));
+      display: grid;
+      place-items: center;
+      font-size: 42px;
+      font-weight: 800;
+      font-family: 'Space Grotesk', sans-serif;
+      margin-bottom: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .avatar::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        120deg,
+        transparent 20%,
+        rgba(255,255,255,0.25) 50%,
+        transparent 80%
+      );
+      transform: translateX(-100%);
+      animation: shimmer 4s infinite;
+    }
+
+    @keyframes shimmer {
+      to {
+        transform: translateX(100%);
+      }
+    }
+
+    h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 32px;
+      line-height: 1.1;
+      margin-bottom: 8px;
+    }
+
+    .tagline {
+      color: var(--secondary);
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      font-size: 13px;
+    }
+
+    .bio {
+      color: var(--muted);
+      line-height: 1.7;
+      margin-top: 18px;
+      font-size: 14px;
+    }
+
+    .sidebar-section {
+      margin-top: 32px;
+    }
+
+    .section-label {
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--secondary);
+      margin-bottom: 18px;
+      font-weight: 700;
+    }
+
+    .contact-item,
+    .skill-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 16px;
+      background: rgba(255,255,255,0.03);
+      border-radius: 16px;
+      margin-bottom: 12px;
+      border: 1px solid rgba(255,255,255,0.04);
+      transition: 0.25s ease;
+    }
+
+    .contact-item:hover,
+    .skill-item:hover,
+    .timeline-card:hover,
+    .project-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(124,92,255,0.45);
+    }
+
+    .contact-item span:first-child,
+    .skill-item span:first-child {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .contact-item span:last-child,
+    .skill-item span:last-child {
+      font-weight: 600;
+      font-size: 13px;
+    }
+
+    .main-content {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .hero {
+      padding: 36px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 320px;
+      height: 320px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(124,92,255,0.28), transparent 70%);
+      top: -100px;
+      right: -80px;
+    }
+
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .availability {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 18px;
+      border-radius: 999px;
+      background: rgba(89,255,161,0.08);
+      border: 1px solid rgba(89,255,161,0.2);
+      color: var(--success);
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .pulse {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--success);
+      animation: pulse 1.4s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(0.95); opacity: 0.8; }
+      70% { transform: scale(1.2); opacity: 0.2; }
+      100% { transform: scale(0.95); opacity: 0.8; }
+    }
+
+    .hero h2 {
+      font-size: clamp(34px, 5vw, 62px);
+      line-height: 1;
+      margin-top: 24px;
+      max-width: 800px;
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    .gradient-text {
+      background: linear-gradient(90deg, var(--secondary), #fff, var(--primary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      margin-top: 20px;
+      color: var(--muted);
+      line-height: 1.9;
+      max-width: 780px;
+      font-size: 16px;
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 28px;
+    }
+
+    .metric-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 22px;
+      padding: 22px;
+    }
+
+    .metric-number {
+      font-size: 32px;
+      font-weight: 800;
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    .metric-label {
+      color: var(--muted);
+      margin-top: 8px;
+      font-size: 14px;
+    }
+
+    .content-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .panel {
+      padding: 30px;
+    }
+
+    .panel h3 {
+      font-size: 22px;
+      margin-bottom: 24px;
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .timeline-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.05);
+      border-radius: 22px;
+      padding: 22px;
+      transition: 0.25s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .timeline-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(124,92,255,0.08), transparent 40%);
+      pointer-events: none;
+    }
+
+    .timeline-year {
+      color: var(--secondary);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+    }
+
+    .timeline-title {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .timeline-company {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 14px;
+    }
+
+    .timeline-card p {
+      color: #c7d2ff;
+      line-height: 1.7;
+      font-size: 14px;
+    }
+
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .project-card {
+      padding: 22px;
+      border-radius: 22px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.05);
+      transition: 0.25s ease;
+    }
+
+    .project-badge {
+      display: inline-flex;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(124,92,255,0.15);
+      color: #cbbdff;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .project-title {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .project-card p {
+      color: var(--muted);
+      line-height: 1.7;
+      font-size: 14px;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 24px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .glow {
+      position: fixed;
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0,212,255,0.10), transparent 70%);
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      z-index: 0;
+    }
+
+    @media (max-width: 1080px) {
+      .resume-shell,
+      .content-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        position: relative;
+        top: 0;
+      }
+
+      .projects {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      body {
+        padding: 18px;
+      }
+
+      .hero,
+      .panel,
+      .sidebar {
+        padding: 24px;
+      }
+
+      .metrics {
+        grid-template-columns: 1fr;
+      }
+
+      h1 {
+        font-size: 28px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="glow" id="glow"></div>
+
+  <div class="resume-shell">
+    <aside class="sidebar glass">
+      <div class="profile-wrapper">
+        <div class="avatar">YN</div>
+        <h1>Your Name</h1>
+        <div class="tagline">AI • Product • Engineering</div>
+
+        <p class="bio">
+          Builder focused on scalable systems, product innovation, AI-driven experiences,
+          and futuristic user interfaces. Passionate about solving hard problems with elegant design.
+        </p>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="section-label">Contact</div>
+
+        <div class="contact-item">
+          <span>Email</span>
+          <span>you@example.com</span>
+        </div>
+
+        <div class="contact-item">
+          <span>Phone</span>
+          <span>+91 XXXXX XXXXX</span>
+        </div>
+
+        <div class="contact-item">
+          <span>Location</span>
+          <span>Bengaluru, India</span>
+        </div>
+
+        <div class="contact-item">
+          <span>Website</span>
+          <span>yourdomain.dev</span>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="section-label">Core Skills</div>
+
+        <div class="skill-item">
+          <span>Frontend Systems</span>
+          <span>96%</span>
+        </div>
+
+        <div class="skill-item">
+          <span>AI / LLMs</span>
+          <span>91%</span>
+        </div>
+
+        <div class="skill-item">
+          <span>Backend Architecture</span>
+          <span>89%</span>
+        </div>
+
+        <div class="skill-item">
+          <span>Product Design</span>
+          <span>87%</span>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="section-label">Tech Stack</div>
+
+        <div class="contact-item">
+          <span>Languages</span>
+          <span>JS / TS / Python</span>
+        </div>
+
+        <div class="contact-item">
+          <span>Frameworks</span>
+          <span>React / Node</span>
+        </div>
+
+        <div class="contact-item">
+          <span>Cloud</span>
+          <span>AWS / GCP</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <section class="hero glass">
+        <div class="hero-top">
+          <div class="availability">
+            <div class="pulse"></div>
+            Open to opportunities
+          </div>
+
+          <button id="themeToggle" style="
+            border:none;
+            padding:12px 18px;
+            border-radius:999px;
+            background:rgba(255,255,255,0.06);
+            color:white;
+            cursor:pointer;
+            font-weight:600;
+          ">
+            Toggle Theme
+          </button>
+        </div>
+
+        <h2>
+          Designing <span class="gradient-text">future-ready</span>
+          products, systems, and experiences.
+        </h2>
+
+        <p>
+          Replace this section with your real story. Focus on measurable impact,
+          technical leadership, product thinking, startup energy, and the kind of
+          work you want recruiters or clients to remember immediately.
+        </p>
+
+        <div class="metrics">
+          <div class="metric-card">
+            <div class="metric-number">5+</div>
+            <div class="metric-label">Years Experience</div>
+          </div>
+
+          <div class="metric-card">
+            <div class="metric-number">20+</div>
+            <div class="metric-label">Projects Delivered</div>
+          </div>
+
+          <div class="metric-card">
+            <div class="metric-number">10x</div>
+            <div class="metric-label">Product Scaling Impact</div>
+          </div>
+        </div>
+      </section>
+
+      <div class="content-grid">
+        <section class="panel glass">
+          <h3>Experience Timeline</h3>
+
+          <div class="timeline">
+            <div class="timeline-card">
+              <div class="timeline-year">2024 — Present</div>
+              <div class="timeline-title">Senior Product Engineer</div>
+              <div class="timeline-company">Your Company</div>
+              <p>
+                Built scalable AI-powered workflows, improved platform performance,
+                and collaborated across design, engineering, and business teams.
+              </p>
+            </div>
+
+            <div class="timeline-card">
+              <div class="timeline-year">2022 — 2024</div>
+              <div class="timeline-title">Full Stack Developer</div>
+              <div class="timeline-company">Startup / Agency</div>
+              <p>
+                Delivered production-ready applications, optimized cloud infrastructure,
+                and shipped customer-facing features with rapid iteration cycles.
+              </p>
+            </div>
+
+            <div class="timeline-card">
+              <div class="timeline-year">2020 — 2022</div>
+              <div class="timeline-title">Software Engineer</div>
+              <div class="timeline-company">Tech Company</div>
+              <p>
+                Contributed to high-performance web applications and modernized legacy systems
+                with maintainable architecture and strong developer tooling.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel glass">
+          <h3>Featured Projects</h3>
+
+          <div class="projects">
+            <div class="project-card">
+              <div class="project-badge">AI Platform</div>
+              <div class="project-title">Intelligent Workflow Engine</div>
+              <p>
+                Created a modern automation system integrating LLMs, APIs,
+                and analytics dashboards to improve operational efficiency.
+              </p>
+            </div>
+
+            <div class="project-card">
+              <div class="project-badge">SaaS</div>
+              <div class="project-title">Realtime Analytics Dashboard</div>
+              <p>
+                Built a realtime visualization platform with scalable backend pipelines,
+                optimized rendering, and responsive UI architecture.
+              </p>
+            </div>
+
+            <div class="project-card">
+              <div class="project-badge">Frontend</div>
+              <div class="project-title">Design System Framework</div>
+              <p>
+                Developed a reusable component system improving consistency,
+                accessibility, and engineering velocity across products.
+              </p>
+            </div>
+
+            <div class="project-card">
+              <div class="project-badge">Cloud</div>
+              <div class="project-title">Infrastructure Modernization</div>
+              <p>
+                Migrated systems to cloud-native architecture with automated deployment,
+                monitoring, and security best practices.
+              </p>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <section class="panel glass">
+        <h3>Education & Certifications</h3>
+
+        <div class="timeline">
+          <div class="timeline-card">
+            <div class="timeline-year">University</div>
+            <div class="timeline-title">Bachelor's Degree</div>
+            <div class="timeline-company">Your University</div>
+            <p>
+              Add your degree, specialization, GPA (optional), and major achievements.
+            </p>
+          </div>
+
+          <div class="timeline-card">
+            <div class="timeline-year">Certifications</div>
+            <div class="timeline-title">Professional Credentials</div>
+            <div class="timeline-company">Cloud / AI / Product / Security</div>
+            <p>
+              Add certifications, awards, speaking engagements, hackathons,
+              open-source contributions, or notable recognitions.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <div class="footer glass">
+        Designed for modern recruiters, startups, AI companies, and futuristic portfolios.
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const glow = document.getElementById('glow');
+
+    document.addEventListener('mousemove', (e) => {
+      glow.style.left = e.clientX + 'px';
+      glow.style.top = e.clientY + 'px';
+    });
+
+    const themeToggle = document.getElementById('themeToggle');
+
+    let darkMode = true;
+
+    themeToggle.addEventListener('click', () => {
+      darkMode = !darkMode;
+
+      if (!darkMode) {
+        document.documentElement.style.setProperty('--bg', '#eef3ff');
+        document.documentElement.style.setProperty('--panel', 'rgba(255,255,255,0.8)');
+        document.documentElement.style.setProperty('--text', '#111827');
+        document.documentElement.style.setProperty('--muted', '#5b6478');
+      } else {
+        document.documentElement.style.setProperty('--bg', '#050816');
+        document.documentElement.style.setProperty('--panel', 'rgba(17, 25, 40, 0.72)');
+        document.documentElement.style.setProperty('--text', '#e5ecff');
+        document.documentElement.style.setProperty('--muted', '#8ea0d1');
+      }
+    });
+
+    // Typing animation for tagline
+    const roles = [
+      'AI Engineer',
+      'Product Builder',
+      'Frontend Architect',
+      'Full Stack Developer'
+    ];
+
+    const tagline = document.querySelector('.tagline');
+
+    let roleIndex = 0;
+
+    setInterval(() => {
+      roleIndex = (roleIndex + 1) % roles.length;
+      tagline.textContent = roles[roleIndex];
+    }, 2500);
+  </script>
+</body>
+</html>
+```
+
+## Customization Suggestions
+
+* Replace every placeholder with your actual achievements and metrics.
+* Add your GitHub, LinkedIn, portfolio, and X/Twitter handles.
+* Use real numbers wherever possible (users, revenue, latency reduction, scale, etc.).
+* Export as PDF using Chrome Print → Save as PDF.
+* If you want, the next version can include:
+
+  * animated timeline
+  * 3D glassmorphism cards
+  * particle backgrounds
+  * AI assistant widget
+  * holographic effects
+  * terminal-style sections
+  * ATS-friendly print mode
+  * downloadable PDF button
+  * dynamic project loading from JSON
